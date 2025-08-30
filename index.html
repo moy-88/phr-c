@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>কম্পিউটার</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #f1f8e9);
+      margin: 0;
+      padding: 20px;
+      font-size: 20px;
+    }
+
+    .quiz-box {
+      max-width: 800px;
+      background: #fff;
+      margin: auto;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    h2 {
+      color: #00796b;
+      text-align: center;
+      font-size: 32px;
+    }
+
+    .question {
+      font-size: 26px;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .options button {
+      display: block;
+      margin: 6px 0;
+      padding: 18px;
+      background-color: #4caf50;
+      color: black;
+      border: none;
+      border-radius: 10px;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 22px;
+    }
+
+    .options button:hover {
+      background-color: #388e3c;
+    }
+
+    #nextBtn, #submitBtn {
+      margin-top: 15px;
+      padding: 12px 24px;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+      font-size: 20px;
+    }
+
+    #timer {
+      font-weight: bold;
+      color: #d32f2f;
+      text-align: right;
+      font-size: 22px;
+    }
+
+    #result {
+      font-size: 22px;
+      margin-top: 30px;
+    }
+
+    .single-question {
+      margin-bottom: 30px;
+      padding-bottom: 40px;
+    }
+
+    .correct {
+      background-color: #4caf50 !important;
+    }
+
+    .wrong {
+      background-color: #f44336 !important;
+    }
+
+    .answered-mark {
+      color: #00796b;
+      font-size: 18px;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-box">
+    <h2>কম্পিউটার</h2>
+    <div id="timer">সময়: ৩০:০০</div>
+    <div id="questionText"></div>
+    <div id="optionsBox"></div>
+    <button id="nextBtn">পরবর্তী পেইজ</button>
+    <button id="submitBtn">Submit</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const quiz =[
+   {"q": "Call a spade a spade means ___", "o": ["to speak plainly", "stop work", "doubt", "remember"], "a": "to speak plainly"},
+{"q": "Call it a day means ___", "o": ["stop work", "win", "timid", "absurd story"], "a": "stop work"},
+{"q": "Call in question means ___", "o": ["doubt", "cowardice", "confident", "with proof"], "a": "doubt"},
+{"q": "Call to mind means ___", "o": ["remember", "win", "easy task", "become known"], "a": "remember"},
+{"q": "Carry the day means ___", "o": ["win", "timid", "unfriendly relation", "hurt"], "a": "win"},
+{"q": "Catch red handed means ___", "o": ["with proof", "be favourite through flattery", "already decided", "exact authority"], "a": "with proof"},
+{"q": "Cats and dogs means ___", "o": ["rain heavily", "urgent need", "false sorrow", "absurd story"], "a": "rain heavily"},
+{"q": "Cat’s paw means ___", "o": ["person used as a tool by another", "a great miser", "easy task", "win"], "a": "person used as a tool by another"},
+{"q": "Chapter and verse means ___", "o": ["exact authority", "timid", "confident", "cowardice"], "a": "exact authority"},
+{"q": "Chip of the old block means ___", "o": ["worthy son of a worthy father", "absurd story", "stop work", "hurt"], "a": "worthy son of a worthy father"},
+{"q": "Child’s play means ___", "o": ["easy task", "already decided", "win", "become known"], "a": "easy task"},
+{"q": "Chicken-hearted fellow means ___", "o": ["timid", "doubt", "with proof", "cowardice"], "a": "timid"},
+{"q": "Close dealing means ___", "o": ["bargaining", "exact authority", "false sorrow", "stop work"], "a": "bargaining"},
+{"q": "Close-fisted man means ___", "o": ["a great miser", "timid", "confident", "win"], "a": "a great miser"},
+{"q": "Cock and bull story means ___", "o": ["absurd story", "cowardice", "already decided", "timid"], "a": "absurd story"},
+{"q": "Cock sure means ___", "o": ["confident", "timid", "with proof", "rain heavily"], "a": "confident"},
+{"q": "Cog in the machine means ___", "o": ["an unimportant person in a big enterprise", "exact authority", "easy task", "stop work"], "a": "an unimportant person in a big enterprise"},
+{"q": "Cold feet means ___", "o": ["cowardice", "timid", "absurd story", "win"], "a": "cowardice"},
+{"q": "Cold war means ___", "o": ["unfriendly relation", "bargaining", "already decided", "doubt"], "a": "unfriendly relation"},
+{"q": "Come into force means ___", "o": ["make effective", "become known", "false sorrow", "timid"], "a": "make effective"},
+{"q": "Come to light means ___", "o": ["become known", "with proof", "timid", "already decided"], "a": "become known"},
+{"q": "Come off with flying colours means ___", "o": ["win", "stop work", "timid", "cowardice"], "a": "win"},
+{"q": "Crocodile tears means ___", "o": ["pretended cry, false sorrow", "urgent need", "already decided", "exact authority"], "a": "pretended cry, false sorrow"},
+{"q": "Cry over spilt milk means ___", "o": ["repent falsely", "timid", "win", "cowardice"], "a": "repent falsely"},
+{"q": "Crying need means ___", "o": ["urgent need", "confident", "stop work", "doubt"], "a": "urgent need"},
+{"q": "Curry favour means ___", "o": ["be favourite through flattery", "cowardice", "timid", "already decided"], "a": "be favourite through flattery"},
+{"q": "Curtain lectures means ___", "o": ["lectures given by a wife to her husband within the bed curtain", "absurd story", "timid", "cowardice"], "a": "lectures given by a wife to her husband within the bed curtain"},
+{"q": "Cut a sorry figure means ___", "o": ["make bad results", "rain heavily", "timid", "stop work"], "a": "make bad results"},
+{"q": "Cut and dry means ___", "o": ["already decided and fixed", "cowardice", "timid", "absurd story"], "a": "already decided and fixed"},
+{"q": "Cut and thrust means ___", "o": ["hand to hand fight", "timid", "win", "stop work"], "a": "hand to hand fight"},
+{"q": "Cut to the quick means ___", "o": ["hurt", "timid", "absurd story", "already decided"], "a": "hurt"}
+];
+
+    let page = 0;
+    const questionsPerPage = 50;
+    const userAnswers = [];
+    const correctAnswers = [];
+
+    const qText = document.getElementById('questionText');
+    const oBox = document.getElementById('optionsBox');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const result = document.getElementById('result');
+    const timerDiv = document.getElementById('timer');
+
+    let totalTime = 1800;
+    const totalTimer = setInterval(() => {
+      totalTime--;
+      const minutes = Math.floor(totalTime / 60);
+      const seconds = totalTime % 60;
+      timerDiv.innerText = `সময়: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+      if (totalTime <= 0) {
+        clearInterval(totalTimer);
+        showFinalResult();
+      }
+    }, 1000);
+
+    let currentSelections = [];
+
+    function showPage() {
+      qText.innerHTML = "";
+      oBox.innerHTML = "";
+      currentSelections = [];
+
+      const start = page * questionsPerPage;
+      const end = Math.min(start + questionsPerPage, quiz.length);
+
+      for (let i = start; i < end; i++) {
+        const q = quiz[i];
+        const shuffled = [...q.o].sort(() => Math.random() - 0.5);
+
+        const qDiv = document.createElement('div');
+        qDiv.classList.add('single-question');
+        qDiv.innerHTML = `<div class="question">${i + 1}. ${q.q}</div>`;
+
+        const optDiv = document.createElement('div');
+        optDiv.classList.add('options');
+
+        shuffled.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.innerText = opt;
+          btn.onclick = () => {
+            currentSelections[i - start] = opt;
+            Array.from(optDiv.children).forEach(b => {
+              b.disabled = true;
+              if (b.innerText === q.a) b.classList.add("correct");
+              else if (b.innerText === opt) b.classList.add("wrong");
+            });
+
+            const answered = document.createElement("div");
+            answered.className = "answered-mark";
+            answered.innerText = "✔ উত্তর দেওয়া হয়েছে";
+            qDiv.appendChild(answered);
+          };
+          optDiv.appendChild(btn);
+        });
+
+        qDiv.appendChild(optDiv);
+        qText.appendChild(qDiv);
+      }
+
+      if ((page + 1) * questionsPerPage >= quiz.length) {
+        nextBtn.style.display = "none";
+        submitBtn.style.display = "inline";
+      } else {
+        nextBtn.style.display = "inline";
+        submitBtn.style.display = "none";
+      }
+    }
+
+    function handleNext() {
+      const start = page * questionsPerPage;
+      for (let i = 0; i < currentSelections.length; i++) {
+        userAnswers[start + i] = currentSelections[i] || null;
+        correctAnswers[start + i] = quiz[start + i].a;
+      }
+      page++;
+      showPage();
+    }
+
+    function showFinalResult() {
+      qText.innerHTML = '';
+      oBox.innerHTML = '';
+      nextBtn.style.display = "none";
+      submitBtn.style.display = "none";
+      timerDiv.style.display = "none";
+
+      let score = 0;
+      let summary = "<h3>ফলাফল</h3><ul>";
+      quiz.forEach((q, i) => {
+        const userAns = userAnswers[i];
+        const correct = q.a;
+        const isCorrect = userAns === correct;
+        if (isCorrect) score++;
+        summary += `<li>${i + 1}. ${q.q}<br>
+          আপনার উত্তর: <span style="color:${isCorrect ? 'green' : 'red'}">${userAns || 'উত্তর দেননি'}</span><br>
+          সঠিক উত্তর: <strong>${correct}</strong>
+          </li><br>`;
+      });
+      summary += "</ul>";
+
+      let level = score >= 20 ? "Advanced"
+                : score >= 12 ? "Intermediate"
+                : "Basic";
+
+      result.innerHTML = `আপনার স্কোর: <strong>${score}/${quiz.length}</strong><br>লেভেল: <strong>${level}</strong><br><br>${summary}`;
+    }
+
+    nextBtn.onclick = handleNext;
+
+    submitBtn.onclick = () => {
+      const start = page * questionsPerPage;
+      for (let i = 0; i < currentSelections.length; i++) {
+        userAnswers[start + i] = currentSelections[i] || null;
+        correctAnswers[start + i] = quiz[start + i].a;
+      }
+      clearInterval(totalTimer);
+      showFinalResult();
+    };
+
+    showPage();
+  </script>
+</body>
+</html>
